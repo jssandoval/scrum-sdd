@@ -70,7 +70,7 @@ Review what landed in `docs/01-descubrimiento/` and approve it:
 
 That's the whole loop: run a skill, review what it generated, approve or send it back. Repeat through the remaining phases (full command reference below).
 
-> Installers download a tagged release (`v0.4.7`), not the changing `main` branch. You can read the script before running it. No Node.js, npm, uv, pip, or Homebrew required.
+> Installers download a tagged release (`v0.5.0`), not the changing `main` branch. You can read the script before running it. No Node.js, npm, uv, pip, or Homebrew required.
 
 ## What's included
 
@@ -260,7 +260,7 @@ cd scrum-sdd && git pull
 
 Reinstalling updates skills, templates, and scripts. It never touches `docs/`, `specs/`, `AGENTS.md`, or your code.
 
-From older installs (v0.4.7 and earlier), re-run the remote installer above, then inside the project:
+From older installs (v0.5.0 and earlier), re-run the remote installer above, then inside the project:
 
 ```bash
 ssdd update --agent all
@@ -323,7 +323,7 @@ scrum-sdd/
 
 ## Project status
 
-Version 0.4.7. Includes evidence validation and the framework's own automated tests. All five agents are still pending full integration testing on real-world projects — issues and PRs welcome.
+Version 0.5.0. Includes multi-agent implementation and audit execution, formal security coverage, and the framework's own automated tests. All five agents are still pending full integration testing on real-world projects — issues and PRs welcome.
 
 ## Verifying the framework itself
 

@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.5.0 — Implementación y auditoría multiagente
+- `/ssdd-implementar` incorpora orquestación multiagente, análisis paralelo, asignación de archivos sin solapamientos, TDD por carril e integración final.
+- `/ssdd-auditar` incorpora auditores independientes para cobertura, WSTG, ASVS 5.0, API Security, arquitectura, E2E y riesgo.
+- La auditoría exige matriz de OWASP WSTG, OWASP ASVS 5.0, OWASP API Security, PortSwigger, Juice Shop, crAPI, Cheat Sheet Series, NIST SP 800-115 y CVSS 4.0.
+- El informe de auditoría incluye alcance, evidencia, estado de cada recurso, vectores CVSS 4.0 y referencias de remediación.
+- Se documenta fallback secuencial cuando el harness no soporta subagentes.
+
 ## 0.4.7 — Arquitectura integral y dos formas de revertir
 - `/ssdd-arquitectura` evalúa todos los ámbitos relevantes según RF/RNF, propone componentes (incluidos estilos, colas, caché, operaciones, etc.), registra los no aplicables y pide aprobación humana expresa antes de diseñar.
 - `/ssdd-revertir` ofrece `--modo aprobacion` (conservar documentos) o `--modo paso` (respaldar y retirar los entregables de esa fase), este último con confirmación explícita.

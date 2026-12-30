@@ -1,6 +1,6 @@
 # Manual de instalación, comandos y flujo de trabajo de SSDD
 
-**Versión de referencia:** SSDD 0.4.7  
+**Versión de referencia:** SSDD 0.5.0
 **Nombre completo:** Scrum Spec-Driven Development (SSDD)  
 **Repositorio:** https://github.com/jssandoval/scrum-sdd
 
@@ -11,7 +11,7 @@ Este manual se puede incorporar tal cual en `docs/MANUAL-SSDD.md` del repositori
 - **Comandos de terminal:** `ssdd init`, `ssdd update`, `ssdd doctor` y `ssdd version` se ejecutan en Terminal, PowerShell o la consola de tu sistema.
 - **Skills del agente:** `/ssdd-descubrir`, `/ssdd-dercas`, etc. se ejecutan **dentro del agente de programación** (Claude Code, OpenCode, Antigravity o Pi). En Codex normalmente se invocan con `$`, por ejemplo `$ssdd-descubrir`.
 
-> **Compatibilidad de nombres:** `scrum-sdd init` y los skills sin prefijo (por ejemplo `/descubrir`) pertenecen a versiones anteriores. En SSDD 0.4.7 la CLI se llama `ssdd` y **los skills instalados llevan prefijo `ssdd-`**. No asumas que los comandos antiguos continúan disponibles tras instalar o actualizar; podrían existir solo como restos de una instalación antigua.
+> **Compatibilidad de nombres:** `scrum-sdd init` y los skills sin prefijo (por ejemplo `/descubrir`) pertenecen a versiones anteriores. En SSDD 0.5.0 la CLI se llama `ssdd` y **los skills instalados llevan prefijo `ssdd-`**. No asumas que los comandos antiguos continúan disponibles tras instalar o actualizar; podrían existir solo como restos de una instalación antigua.
 
 ## 2. Instalación
 
@@ -165,6 +165,8 @@ La aprobación formal de la fase es un comando **separado**: `/ssdd-aprobar arqu
 
 **Cuándo:** cuando la historia está lista en el sprint. **Acciones:** ejecuta una historia mediante Specify → Clarify → Plan → Tasks → Implement → Converge, pruebas primero y revisión de criterios. **Salidas:** `specs/HU-XXX.md`, cambios de código y pruebas.
 
+En SSDD 0.5.0 puede repartir análisis y tareas independientes entre subagentes. El orquestador conserva la spec, los gates y la integración. Los agentes no deben editar archivos compartidos; si el harness no soporta subagentes, el skill deja constancia y trabaja secuencialmente.
+
 ```text
 /ssdd-implementar HU-001
 ```
@@ -185,6 +187,8 @@ Para una corrección urgente en proyecto preparado:
 ```
 
 `/clear` es un ejemplo para agentes que lo soporten: también puedes iniciar una sesión nueva o usar un subagente con contexto limpio. No es un skill SSDD.
+
+La auditoría multiagente separa cobertura QA, WSTG, ASVS 5.0, API Security, laboratorios de PortSwigger/Juice Shop/crAPI, arquitectura, E2E y clasificación CVSS 4.0. El informe debe justificar la aplicación o no aplicación de OWASP Cheat Sheet Series y NIST SP 800-115.
 
 ### 5.9. `/aprobar` → `/ssdd-aprobar`
 
@@ -326,4 +330,4 @@ Ejecuta `/ssdd-descubrir`, revisa la cobertura de lectura y después `/ssdd-derc
 
 ## 9. Alcance de la documentación
 
-Este manual describe SSDD **v0.4.7**. Los comandos anteriores se muestran por compatibilidad histórica, no como garantía de ejecución. No modifica automáticamente la instalación ni el contenido del repositorio: copia el directorio `docs/` de este paquete en la raíz del repositorio SSDD.
+Este manual describe SSDD **v0.5.0**. Los comandos anteriores se muestran por compatibilidad histórica, no como garantía de ejecución. No modifica automáticamente la instalación ni el contenido del repositorio: copia el directorio `docs/` de este paquete en la raíz del repositorio SSDD.

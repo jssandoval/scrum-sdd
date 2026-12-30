@@ -19,6 +19,21 @@ class FeatureTests(unittest.TestCase):
             self.assertIn(field, p.lower())
         self.assertIn('DETENERSE', p)
 
+    def test_implementation_skill_defines_safe_parallel_execution(self):
+        text = (ROOT/'skills/ssdd-implementar/SKILL.md').read_text(encoding='utf-8').lower()
+        for term in ('subagentes', 'en paralelo', 'orquestador', 'tdd', 'no permitas que dos agentes editen el mismo archivo', 'secuencialmente'):
+            self.assertIn(term, text)
+
+    def test_audit_skill_defines_independent_security_lanes(self):
+        text = (ROOT/'skills/ssdd-auditar/SKILL.md').read_text(encoding='utf-8').lower()
+        for term in ('auditores independientes', 'owasp wstg', 'owasp asvs 5.0', 'owasp api security', 'portswigger', 'juice shop', 'crapi', 'cheat sheet series', 'nist sp 800-115', 'cvss 4.0', 'sintetizador'):
+            self.assertIn(term, text)
+
+    def test_audit_template_requires_security_evidence_and_cvss(self):
+        text = (ROOT/'templates/informe-auditoria.md').read_text(encoding='utf-8').lower()
+        for term in ('cobertura de recursos', 'owasp wstg', 'owasp asvs 5.0', 'cvss 4.0', 'evidencia reproducible', 'pruebas ejecutadas'):
+            self.assertIn(term, text)
+
     def test_revert_archives_and_invalidates_downstream(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
@@ -109,6 +124,6 @@ class FeatureTests(unittest.TestCase):
             self.assertTrue((d/'.opencode/commands/ssdd-revertir.md').exists())
             self.assertEqual((s/'02-requisitos/DERCAS.md').read_text(),'MIS REQUISITOS')
             self.assertEqual((d/'src/example.py').read_text(),'keep')
-            self.assertEqual((d/'.framework/VERSION').read_text().strip(),'0.4.7')
+            self.assertEqual((d/'.framework/VERSION').read_text().strip(),'0.5.0')
 
 if __name__=='__main__': unittest.main()
