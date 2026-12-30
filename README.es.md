@@ -70,7 +70,7 @@ Revisa lo que quedó en `docs/01-descubrimiento/` y apruébalo:
 
 Ese es todo el ciclo: corres un skill, revisas lo que generó, apruebas o lo devuelves. Repite por las fases siguientes (referencia completa de comandos más abajo).
 
-> Los instaladores descargan una versión etiquetada (`v0.4.7`), no el código cambiante de `main`. Puedes leer el script antes de ejecutarlo. No requiere Node.js, npm, uv, pip ni Homebrew.
+> Los instaladores descargan una versión etiquetada (`v0.5.0`), no el código cambiante de `main`. Puedes leer el script antes de ejecutarlo. No requiere Node.js, npm, uv, pip ni Homebrew.
 
 ## Qué incluye
 
@@ -260,7 +260,7 @@ cd scrum-sdd && git pull
 
 Reinstalar actualiza skills, plantillas y scripts. No toca `docs/`, `specs/`, `AGENTS.md` ni tu código.
 
-Desde instalaciones anteriores (v0.4.7 y previas), vuelve a ejecutar el instalador remoto de arriba y luego, dentro del proyecto:
+Desde instalaciones anteriores (v0.5.0 y previas), vuelve a ejecutar el instalador remoto de arriba y luego, dentro del proyecto:
 
 ```bash
 ssdd update --agent all
@@ -323,7 +323,7 @@ scrum-sdd/
 
 ## Estado del proyecto
 
-Versión 0.4.7. Incluye validación de evidencias y pruebas automáticas del propio framework. Los cinco agentes siguen pendientes de pruebas integrales en proyectos reales — issues y PRs son bienvenidos.
+Versión 0.5.0. Incluye ejecución multiagente para implementación y auditoría, cobertura formal de seguridad y pruebas automáticas del propio framework. Los cinco agentes siguen pendientes de pruebas integrales en proyectos reales — issues y PRs son bienvenidos.
 
 ## Verificar el framework
 
